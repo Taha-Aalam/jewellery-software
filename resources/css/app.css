@@ -5,6 +5,15 @@
 
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* One step darker than stock: white on stock amber-600 is 3.2:1 and fails AA. */
+    --color-amber-600: oklch(55.5% 0.163 48.998);
+    --color-amber-700: oklch(47.3% 0.137 46.201);
+    --color-rose-600: oklch(51.4% 0.222 16.935);
+}
+
+[x-cloak] {
+    display: none !important;
 }
 
 @media print {

@@ -6,7 +6,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
         <div>
-            <div class="text-xs text-slate-400">{{ $customer->customer_code }}</div>
+            <div class="text-xs text-slate-500">{{ $customer->customer_code }}</div>
             <h2 class="text-lg font-bold text-slate-900">{{ $customer->name }}</h2>
             <div class="text-xs text-slate-600 mt-1">{{ $customer->phone }} · {{ $customer->email }}</div>
             <div class="text-xs text-slate-500 mt-1">{{ $customer->address }}</div>
@@ -25,7 +25,7 @@
             @csrf
             <div class="font-semibold text-slate-700">Adjust / Redeem Loyalty Points</div>
             <div class="grid grid-cols-2 gap-2">
-                <select name="type" class="border border-slate-300 rounded-lg px-2 py-1.5">
+                <select aria-label="Adjustment Type" name="type" class="border border-slate-300 rounded-lg px-2 py-1.5">
                     <option value="earn">Add Points</option>
                     <option value="redeem">Redeem Points</option>
                 </select>
@@ -70,4 +70,3 @@
     </div>
 </div>
 @endsection
-
