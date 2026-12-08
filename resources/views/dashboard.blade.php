@@ -8,7 +8,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <form method="GET" class="flex items-center gap-2">
             <label for="branch_id" class="text-sm text-slate-500">Branch</label>
-            <select id="branch_id" name="branch_id" onchange="this.form.submit()" class="border border-slate-300 rounded-md px-3 py-1.5 text-sm bg-white">
+            <select aria-label="Branch" id="branch_id" name="branch_id" onchange="this.form.submit()" class="border border-slate-300 rounded-md px-3 py-1.5 text-sm bg-white">
                 <option value="">All branches (consolidated)</option>
                 @foreach($branches as $b)
                     <option value="{{ $b->id }}" {{ $branchId == $b->id ? 'selected' : '' }}>{{ $b->name }} ({{ $b->code }})</option>
@@ -18,12 +18,12 @@
         <div class="flex items-center gap-4 text-xs">
             @if($pendingApprovals > 0)
                 <a href="{{ route('admin.security') }}" class="text-amber-800 hover:underline underline-offset-2">
-                    {{ $pendingApprovals }} approvals pending
+                    {{ $pendingApprovals }} {{ Str::plural('approval', $pendingApprovals) }} pending
                 </a>
             @endif
             @if($lowConsumables > 0)
                 <a href="{{ route('inventory.index') }}" class="text-rose-700 hover:underline underline-offset-2">
-                    {{ $lowConsumables }} consumables low
+                    {{ $lowConsumables }} {{ Str::plural('consumable', $lowConsumables) }} low
                 </a>
             @endif
         </div>
@@ -102,7 +102,7 @@
                     <div class="flex items-center justify-between text-sm border-b border-slate-100 pb-2">
                         <div>
                             <div class="font-medium text-slate-800">{{ $b->name }}</div>
-                            <div class="text-xs text-slate-400">{{ $b->code }}</div>
+                            <div class="text-xs text-slate-500">{{ $b->code }}</div>
                         </div>
                         <div class="font-medium text-slate-900 tabular-nums">₹{{ number_format($b->total_sales ?? 0, 0) }}</div>
                     </div>
@@ -150,7 +150,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-3 py-4 text-center text-slate-400">No invoices yet.</td></tr>
+                            <tr><td colspan="5" class="px-3 py-4 text-center text-slate-500">No invoices yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
