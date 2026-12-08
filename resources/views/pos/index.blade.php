@@ -14,7 +14,7 @@
                 </div>
                 <div class="w-48">
                     <label class="block text-xs font-medium text-slate-500 mb-1">Branch</label>
-                    <select x-model="branchId" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <select aria-label="Branch" x-model="branchId" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         @foreach($branches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
                         @endforeach
@@ -109,7 +109,7 @@
                     </div>
                 </template>
             </div>
-            <div x-show="cart.length === 0" class="py-10 text-center text-sm text-slate-400">
+            <div x-show="cart.length === 0" class="py-10 text-center text-sm text-slate-500">
                 Scan a barcode or click any jewellery piece above to start billing.
             </div>
         </div>
@@ -126,7 +126,7 @@
             <div class="space-y-3 text-sm">
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Customer</label>
-                    <select name="customer_id" x-model="customerId" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <select aria-label="Customer" name="customer_id" x-model="customerId" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         <option value="">Walk-in Customer</option>
                         @foreach($customers as $c)
                             <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->phone }}) — {{ ucfirst($c->group_tier) }}</option>
@@ -137,7 +137,7 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Salesperson</label>
-                        <select name="salesperson_id" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
+                        <select aria-label="Salesperson" name="salesperson_id" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
                             @foreach($salespersons as $sp)
                                 <option value="{{ $sp->id }}">{{ $sp->name }}</option>
                             @endforeach
@@ -145,7 +145,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Bill Type</label>
-                        <select name="invoice_type" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
+                        <select aria-label="Bill Type" name="invoice_type" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
                             <option value="sale">Tax Invoice (Sale)</option>
                             <option value="credit">Credit Sale</option>
                             <option value="estimate">Estimate / Quotation</option>
@@ -156,29 +156,29 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">GST Mode</label>
-                        <select name="gst_type" x-model="gstType" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
+                        <select aria-label="GST Mode" name="gst_type" x-model="gstType" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
                             <option value="intra">Intra-State (CGST + SGST)</option>
                             <option value="inter">Inter-State (IGST)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Invoice Discount (₹)</label>
-                        <input type="number" step="1" name="discount_amount" x-model.number="discountAmount" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm">
+                        <input aria-label="Invoice Discount" type="number" step="1" name="discount_amount" x-model.number="discountAmount" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2">
                     <div>
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Old Gold ₹</label>
-                        <input type="number" step="1" name="old_gold_deduction" x-model.number="oldGoldDeduction" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
+                        <input aria-label="Old Gold Adjustment" type="number" step="1" name="old_gold_deduction" x-model.number="oldGoldDeduction" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
                     </div>
                     <div>
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Advance ₹</label>
-                        <input type="number" step="1" name="advance_adjusted" x-model.number="advanceAdjusted" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
+                        <input aria-label="Advance Adjusted" type="number" step="1" name="advance_adjusted" x-model.number="advanceAdjusted" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
                     </div>
                     <div>
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Scheme ₹</label>
-                        <input type="number" step="1" name="scheme_adjusted" x-model.number="schemeAdjusted" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
+                        <input aria-label="Scheme Adjusted" type="number" step="1" name="scheme_adjusted" x-model.number="schemeAdjusted" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
                     </div>
                 </div>
 
@@ -198,7 +198,7 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Payment Mode</label>
-                        <select name="payment_method" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
+                        <select aria-label="Payment Mode" name="payment_method" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
                             <option value="upi">UPI</option>
                             <option value="cash">Cash</option>
                             <option value="card">Card</option>
@@ -207,7 +207,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Paid Amount (₹)</label>
-                        <input type="number" step="0.01" name="paid_amount" x-model.number="paidAmount" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-semibold">
+                        <input aria-label="Paid Amount" type="number" step="0.01" name="paid_amount" x-model.number="paidAmount" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-semibold">
                     </div>
                 </div>
 
@@ -358,4 +358,3 @@ function jewelleryPos() {
 }
 </script>
 @endpush
-
