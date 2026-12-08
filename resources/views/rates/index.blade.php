@@ -14,7 +14,7 @@
             @csrf
             <div class="flex items-center bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs shadow-xs">
                 <span class="text-slate-500 mr-1.5">Market hub:</span>
-                <select name="city" class="bg-transparent font-semibold text-slate-800 focus:outline-none">
+                <select aria-label="City" name="city" class="bg-transparent font-semibold text-slate-800 focus:outline-none">
                     @foreach($cities as $slug => $cName)
                         <option value="{{ $slug }}" {{ ($selectedCity ?? 'guwahati') === $slug ? 'selected' : '' }}>{{ $cName }}</option>
                     @endforeach
@@ -32,7 +32,7 @@
             <div class="bg-white rounded-xl border border-amber-200/80 p-3.5 shadow-xs">
                 <div class="text-xs font-medium text-slate-500">{{ $label }}</div>
                 <div class="text-lg font-semibold text-slate-900 mt-1 tabular-nums">₹{{ number_format($val, 2) }}</div>
-                <div class="text-[11px] text-slate-400">per gram</div>
+                <div class="text-[11px] text-slate-500">per gram</div>
             </div>
         @endforeach
     </div>
@@ -45,7 +45,7 @@
                 @csrf
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Branch (leave blank for all branches)</label>
-                    <select name="branch_id" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <select aria-label="Branch" name="branch_id" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         <option value="">All Branches (Global Rate)</option>
                         @foreach($branches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -55,7 +55,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Metal Type</label>
-                        <select name="metal_type" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                        <select aria-label="Metal Type" name="metal_type" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                             <option value="Gold">Gold</option>
                             <option value="Silver">Silver</option>
                             <option value="Platinum">Platinum</option>
@@ -63,7 +63,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Purity</label>
-                        <select name="purity" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                        <select aria-label="Purity" name="purity" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                             <option value="24K">24K</option>
                             <option value="22K">22K</option>
                             <option value="20K">20K</option>
@@ -82,7 +82,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Effective Date & Time</label>
-                    <input type="datetime-local" name="effective_at" value="{{ now()->format('Y-m-d\TH:i') }}" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <input aria-label="Effective Date and Time" type="datetime-local" name="effective_at" value="{{ now()->format('Y-m-d\TH:i') }}" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                 </div>
                 <label class="flex items-center gap-2 text-xs text-slate-700 pt-1">
                     <input type="checkbox" name="auto_calculate_purities" value="1" checked class="rounded text-amber-600">
@@ -135,7 +135,7 @@
                                     @if($r->status === 'pending')
                                         <form action="{{ route('rates.approve', $r) }}" method="POST" class="inline">
                                             @csrf
-                                            <button class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded hover:bg-emerald-700">Approve</button>
+                                            <button class="text-xs bg-emerald-700 text-white px-2 py-0.5 rounded hover:bg-emerald-800">Approve</button>
                                         </form>
                                     @endif
                                     <form action="{{ route('rates.destroy', $r) }}" method="POST" class="inline" onsubmit="return confirm('Delete this rate entry ({{ $r->metal_type }} {{ $r->purity }} @ ₹{{ $r->rate_per_gram }})?');">
@@ -149,7 +149,21 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-4">{{ $rates->links() }}</div>
+            @if ($rates->hasPages())
+                <div class="mt-4 flex items-center justify-between text-xs text-slate-600">
+                    @if ($rates->onFirstPage())
+                        <span class="px-3 py-1.5 border border-slate-200 rounded-lg text-slate-500">Previous</span>
+                    @else
+                        <a href="{{ $rates->previousPageUrl() }}" class="px-3 py-1.5 border border-slate-200 rounded-lg hover:border-slate-400 hover:text-slate-900 transition">Previous</a>
+                    @endif
+                    <span>Page {{ $rates->currentPage() }} of {{ $rates->lastPage() }}</span>
+                    @if ($rates->hasMorePages())
+                        <a href="{{ $rates->nextPageUrl() }}" class="px-3 py-1.5 border border-slate-200 rounded-lg hover:border-slate-400 hover:text-slate-900 transition">Next</a>
+                    @else
+                        <span class="px-3 py-1.5 border border-slate-200 rounded-lg text-slate-500">Next</span>
+                    @endif
+                </div>
+            @endif
         </div>
     </div>
 </div>
