@@ -54,7 +54,7 @@
 
             <div>
                 <label class="block font-medium text-slate-600 mb-1">Showroom Address (Printed on Invoices)</label>
-                <textarea name="address" rows="2" placeholder="Street, Market, City, State..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">{{ old('address', $settings['address']) }}</textarea>
+                <textarea aria-label="Showroom Address" name="address" rows="2" placeholder="Street, Market, City, State..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">{{ old('address', $settings['address']) }}</textarea>
             </div>
 
             <!-- Defaults & Configuration -->
@@ -63,7 +63,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Live Rate City</label>
-                        <select name="default_rate_city" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+                        <select aria-label="Live Rate City" name="default_rate_city" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
                             @foreach(\App\Services\LiveMetalRateService::CITIES as $cSlug => $cName)
                                 <option value="{{ $cSlug }}" {{ ($settings['default_rate_city'] ?? 'guwahati') === $cSlug ? 'selected' : '' }}>{{ $cName }}</option>
                             @endforeach
@@ -71,7 +71,7 @@
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default Making Type</label>
-                        <select name="default_making_type" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <select aria-label="Default Making Type" name="default_making_type" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                             <option value="per_gram" {{ $settings['default_making_type'] === 'per_gram' ? 'selected' : '' }}>₹ / Gram</option>
                             <option value="percentage" {{ $settings['default_making_type'] === 'percentage' ? 'selected' : '' }}>% of Gold</option>
                             <option value="fixed" {{ $settings['default_making_type'] === 'fixed' ? 'selected' : '' }}>Fixed ₹</option>
@@ -79,15 +79,15 @@
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default Making Rate</label>
-                        <input type="number" step="0.01" name="default_making_rate" value="{{ old('default_making_rate', $settings['default_making_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input aria-label="Default Making Rate" type="number" step="0.01" name="default_making_rate" value="{{ old('default_making_rate', $settings['default_making_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default Wastage %</label>
-                        <input type="number" step="0.1" name="default_wastage_pct" value="{{ old('default_wastage_pct', $settings['default_wastage_pct']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input aria-label="Default Wastage %" type="number" step="0.1" name="default_wastage_pct" value="{{ old('default_wastage_pct', $settings['default_wastage_pct']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default GST %</label>
-                        <input type="number" step="0.1" name="default_gst_rate" value="{{ old('default_gst_rate', $settings['default_gst_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input aria-label="Default GST %" type="number" step="0.1" name="default_gst_rate" value="{{ old('default_gst_rate', $settings['default_gst_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                     </div>
                 </div>
             </div>
