@@ -16,12 +16,12 @@
                     <input type="email" name="email" placeholder="Email" class="border border-slate-300 rounded-lg px-3 py-2">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <div><label class="text-slate-500">DOB</label><input type="date" name="dob" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"></div>
-                    <div><label class="text-slate-500">Anniversary</label><input type="date" name="anniversary" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"></div>
+                    <div><label class="text-slate-500">DOB</label><input aria-label="Date of Birth" type="date" name="dob" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"></div>
+                    <div><label class="text-slate-500">Anniversary</label><input aria-label="Anniversary" type="date" name="anniversary" class="w-full border border-slate-300 rounded-lg px-2 py-1.5"></div>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <input type="text" name="pan_number" placeholder="PAN Number" class="border border-slate-300 rounded-lg px-2.5 py-2">
-                    <select name="group_tier" class="border border-slate-300 rounded-lg px-2 py-2">
+                    <select aria-label="Customer Group" name="group_tier" class="border border-slate-300 rounded-lg px-2 py-2">
                         <option value="standard">Standard</option>
                         <option value="silver">Silver</option>
                         <option value="gold">Gold</option>
@@ -67,15 +67,15 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Channel</label>
-                        <select name="channel" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs">
+                        <select aria-label="Channel" name="channel" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs">
                             <option value="whatsapp">WhatsApp</option>
                             <option value="sms">SMS</option>
-                            <option value="email">✉️ Email</option>
+                            <option value="email">Email</option>
                         </select>
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Occasion / Event</label>
-                        <select name="occasion" x-model="occasion" @change="updateTemplate()" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs">
+                        <select aria-label="Occasion" name="occasion" x-model="occasion" @change="updateTemplate()" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs">
                             <option value="birthday">Birthday</option>
                             <option value="anniversary">Anniversary</option>
                             <option value="akshaya_tritiya">Akshaya Tritiya</option>
@@ -89,7 +89,7 @@
 
                 <div>
                     <label class="block font-medium text-slate-600 mb-1">Audience Target Window</label>
-                    <select name="target_group" x-model="target" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs font-medium text-slate-800 bg-amber-50/50">
+                    <select aria-label="Audience" name="target_group" x-model="target" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs font-medium text-slate-800 bg-amber-50/50">
                         <optgroup label="Birthday timing windows">
                             <option value="birthday_today">Birthday today (1 day)</option>
                             <option value="birthday_7days">Birthday in next 7 days</option>
@@ -118,7 +118,7 @@
                         <label class="block font-medium text-slate-600">Message (supports {name}, {occasion})</label>
                         <button type="button" @click="updateTemplate()" class="text-[10px] text-amber-700 hover:underline">Reset Template</button>
                     </div>
-                    <textarea name="message" x-model="message" rows="3" required placeholder="Promotional message..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs"></textarea>
+                    <textarea aria-label="Message" name="message" x-model="message" rows="3" required placeholder="Promotional message..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs"></textarea>
                 </div>
 
                 <button class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 rounded-lg text-xs transition">
@@ -164,7 +164,7 @@
                 </div>
 
                 <!-- Upcoming Customers List -->
-                <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                <div class="space-y-2 max-h-64 overflow-y-auto pr-1" tabindex="0">
                     @forelse($upcomingEvents as $evt)
                         @php
                             $c = $evt['customer'];
@@ -184,7 +184,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1 shadow-xs transition" title="Open WhatsApp Chat with pre-filled greeting">
+                                <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1 shadow-xs transition" title="Open WhatsApp Chat with pre-filled greeting">
                                     WhatsApp
                                 </a>
                                 <form action="{{ route('crm.campaigns.direct') }}" method="POST" class="inline">
@@ -198,7 +198,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="text-xs text-slate-400 py-3 text-center border border-dashed rounded-lg">
+                        <div class="text-xs text-slate-500 py-3 text-center border border-dashed rounded-lg">
                             No birthdays or anniversaries in this {{ $window === 'today' ? 'day' : ($window === '7days' ? 'week' : ($window === '30days' ? 'month' : 'window')) }}.
                         </div>
                     @endforelse
@@ -222,7 +222,7 @@
                             </form>
                         </div>
                     @empty
-                        <div class="text-[11px] text-slate-400">No campaigns launched yet.</div>
+                        <div class="text-[11px] text-slate-500">No campaigns launched yet.</div>
                     @endforelse
                 </div>
             </div>
