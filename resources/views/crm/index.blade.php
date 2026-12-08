@@ -41,9 +41,9 @@
             message: 'Dear {name}, {{ $businessName }} wishes you a very Happy {occasion}! Celebrate your special milestone with an exclusive 15% discount on jewellery making charges this week.',
             updateTemplate() {
                 if (this.occasion === 'birthday') {
-                    this.message = 'Dear {name}, {{ $businessName }} wishes you a very Happy Birthday! 🎂 Enjoy an exclusive 15% off on jewellery making charges on your special day. Visit our showroom!';
+                    this.message = 'Dear {name}, {{ $businessName }} wishes you a very Happy birthday! Enjoy an exclusive 15% off on jewellery making charges on your special day. Visit our showroom!';
                 } else if (this.occasion === 'anniversary') {
-                    this.message = 'Dear {name}, {{ $businessName }} wishes you a very Happy Wedding Anniversary! 💍 Celebrate your love with a complimentary gift and 20% off making charges.';
+                    this.message = 'Dear {name}, {{ $businessName }} wishes you a very happy wedding anniversary! Celebrate your love with a complimentary gift and 20% off making charges.';
                 } else if (this.occasion === 'akshaya_tritiya') {
                     this.message = 'May this Akshaya Tritiya bring prosperity to you! Special zero making charge on select 22K gold jewellery today at {{ $businessName }}.';
                 } else if (this.occasion === 'diwali' || this.occasion === 'dhanteras') {
@@ -68,21 +68,21 @@
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Channel</label>
                         <select name="channel" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs">
-                            <option value="whatsapp">💬 WhatsApp</option>
-                            <option value="sms">📱 SMS</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="sms">SMS</option>
                             <option value="email">✉️ Email</option>
                         </select>
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Occasion / Event</label>
                         <select name="occasion" x-model="occasion" @change="updateTemplate()" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs">
-                            <option value="birthday">🎂 Birthday</option>
-                            <option value="anniversary">💍 Anniversary</option>
-                            <option value="akshaya_tritiya">🪔 Akshaya Tritiya</option>
-                            <option value="dhanteras">🪙 Dhanteras</option>
-                            <option value="diwali">✨ Diwali</option>
-                            <option value="collection">💎 New Collection</option>
-                            <option value="loyalty">🎁 Loyalty Rewards</option>
+                            <option value="birthday">Birthday</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="akshaya_tritiya">Akshaya Tritiya</option>
+                            <option value="dhanteras">Dhanteras</option>
+                            <option value="diwali">Diwali</option>
+                            <option value="collection">New collection</option>
+                            <option value="loyalty">Loyalty rewards</option>
                         </select>
                     </div>
                 </div>
@@ -90,25 +90,25 @@
                 <div>
                     <label class="block font-medium text-slate-600 mb-1">Audience Target Window</label>
                     <select name="target_group" x-model="target" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-xs font-medium text-slate-800 bg-amber-50/50">
-                        <optgroup label="🎂 Birthday Timing Windows">
-                            <option value="birthday_today">🎂 Birthday Today (1 Day)</option>
-                            <option value="birthday_7days">🎂 Birthday in Next 7 Days</option>
-                            <option value="birthday_15days">🎂 Birthday in Next 15 Days</option>
-                            <option value="birthday_30days">🎂 Birthday in Next 1 Month (30 Days)</option>
-                            <option value="birthday_month">🎂 All Birthdays This Month</option>
+                        <optgroup label="Birthday timing windows">
+                            <option value="birthday_today">Birthday today (1 day)</option>
+                            <option value="birthday_7days">Birthday in next 7 days</option>
+                            <option value="birthday_15days">Birthday in next 15 days</option>
+                            <option value="birthday_30days">Birthday in next 1 month (30 days)</option>
+                            <option value="birthday_month">All birthdays this month</option>
                         </optgroup>
-                        <optgroup label="💍 Anniversary Timing Windows">
-                            <option value="anniversary_today">💍 Anniversary Today (1 Day)</option>
-                            <option value="anniversary_7days">💍 Anniversary in Next 7 Days</option>
-                            <option value="anniversary_15days">💍 Anniversary in Next 15 Days</option>
-                            <option value="anniversary_30days">💍 Anniversary in Next 1 Month (30 Days)</option>
-                            <option value="anniversary_month">💍 All Anniversaries This Month</option>
+                        <optgroup label="Anniversary timing windows">
+                            <option value="anniversary_today">Anniversary today (1 day)</option>
+                            <option value="anniversary_7days">Anniversary in next 7 days</option>
+                            <option value="anniversary_15days">Anniversary in next 15 days</option>
+                            <option value="anniversary_30days">Anniversary in next 1 month (30 days)</option>
+                            <option value="anniversary_month">All anniversaries this month</option>
                         </optgroup>
-                        <optgroup label="👥 Customer Loyalty Tiers">
-                            <option value="all">👥 All Customers</option>
-                            <option value="vip">⭐ VIP Tier Customers</option>
-                            <option value="gold">🥇 Gold Tier Customers</option>
-                            <option value="silver">🥈 Silver Tier Customers</option>
+                        <optgroup label="Customer loyalty tiers">
+                            <option value="all">All customers</option>
+                            <option value="vip">VIP tier customers</option>
+                            <option value="gold">Gold tier customers</option>
+                            <option value="silver">Silver tier customers</option>
                         </optgroup>
                     </select>
                 </div>
@@ -122,7 +122,7 @@
                 </div>
 
                 <button class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 rounded-lg text-xs transition">
-                    🚀 Dispatch Campaign
+                    Dispatch campaign
                 </button>
             </form>
         </div>
@@ -131,7 +131,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-                    <h3 class="text-sm font-bold text-slate-900">🎂 Birthdays & 💍 Anniversaries</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Birthdays and anniversaries</h3>
                     <span class="text-[11px] font-semibold text-slate-500">{{ $upcomingEvents->count() }} upcoming</span>
                 </div>
 
@@ -158,9 +158,9 @@
                 <div class="flex gap-2 text-xs mb-3 border-b border-slate-100 pb-2">
                     <a href="{{ route('crm.index', ['window' => $window, 'event_type' => 'all']) }}" class="{{ $eventType === 'all' ? 'text-amber-700 font-bold underline' : 'text-slate-500 hover:underline' }}">All ({{ $upcomingEvents->count() }})</a>
                     <span class="text-slate-300">|</span>
-                    <a href="{{ route('crm.index', ['window' => $window, 'event_type' => 'birthday']) }}" class="{{ $eventType === 'birthday' ? 'text-amber-700 font-bold underline' : 'text-slate-500 hover:underline' }}">🎂 Birthdays</a>
+                    <a href="{{ route('crm.index', ['window' => $window, 'event_type' => 'birthday']) }}" class="{{ $eventType === 'birthday' ? 'text-amber-700 font-bold underline' : 'text-slate-500 hover:underline' }}">Birthdays</a>
                     <span class="text-slate-300">|</span>
-                    <a href="{{ route('crm.index', ['window' => $window, 'event_type' => 'anniversary']) }}" class="{{ $eventType === 'anniversary' ? 'text-amber-700 font-bold underline' : 'text-slate-500 hover:underline' }}">💍 Anniversaries</a>
+                    <a href="{{ route('crm.index', ['window' => $window, 'event_type' => 'anniversary']) }}" class="{{ $eventType === 'anniversary' ? 'text-amber-700 font-bold underline' : 'text-slate-500 hover:underline' }}">Anniversaries</a>
                 </div>
 
                 <!-- Upcoming Customers List -->
@@ -176,7 +176,7 @@
                                 <div class="font-semibold text-slate-900 flex items-center gap-1">
                                     <span>{{ $evt['icon'] }}</span>
                                     <span>{{ $c->name }}</span>
-                                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 uppercase font-medium">{{ $c->group_tier }}</span>
+                                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-medium">{{ $c->group_tier }}</span>
                                 </div>
                                 <div class="text-[11px] text-slate-500 mt-0.5">
                                     {{ $evt['event_name'] }}: <strong class="text-amber-900">{{ $evt['next_date']->format('d M') }}</strong>
@@ -185,7 +185,7 @@
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1 shadow-xs transition" title="Open WhatsApp Chat with pre-filled greeting">
-                                    <span>💬</span> WhatsApp
+                                    WhatsApp
                                 </a>
                                 <form action="{{ route('crm.campaigns.direct') }}" method="POST" class="inline">
                                     @csrf
@@ -207,13 +207,13 @@
 
             <!-- Recent Campaigns -->
             <div class="pt-3 border-t border-slate-100">
-                <h3 class="text-sm font-semibold text-slate-800 mb-2">📣 Recent Dispatched Campaigns</h3>
+                <h3 class="text-sm font-semibold text-slate-800 mb-2">Recent dispatched campaigns</h3>
                 <div class="space-y-1.5">
                     @forelse($campaigns as $camp)
                         <div class="text-xs py-1.5 px-2 rounded border border-slate-100 bg-slate-50/50 flex justify-between items-center">
                             <div>
                                 <div class="font-semibold text-slate-800">{{ $camp->title }}</div>
-                                <div class="text-[11px] text-slate-500 uppercase">{{ $camp->channel }} · Sent to {{ $camp->sent_count }} · {{ ucfirst(str_replace('_', ' ', $camp->occasion)) }}</div>
+                                <div class="text-[11px] text-slate-500">{{ $camp->channel }} · Sent to {{ $camp->sent_count }} · {{ ucfirst(str_replace('_', ' ', $camp->occasion)) }}</div>
                             </div>
                             <form action="{{ route('crm.campaigns.destroy', $camp) }}" method="POST" class="inline" onsubmit="return confirm('Delete campaign {{ $camp->title }}?');">
                                 @csrf
@@ -240,7 +240,7 @@
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
+                <thead class="bg-slate-50 text-xs text-slate-500">
                     <tr>
                         <th class="px-3 py-2 text-left">Customer</th>
                         <th class="px-3 py-2 text-left">Tier</th>
@@ -258,7 +258,7 @@
                                 <a href="{{ route('crm.show', $c) }}" class="font-semibold text-amber-700 hover:underline">{{ $c->name }}</a>
                                 <div class="text-xs text-slate-500">{{ $c->customer_code }} · {{ $c->phone }}</div>
                             </td>
-                            <td class="px-3 py-2"><span class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 uppercase font-semibold">{{ $c->group_tier }}</span></td>
+                            <td class="px-3 py-2"><span class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-semibold">{{ $c->group_tier }}</span></td>
                             <td class="px-3 py-2 text-right">{{ $c->invoices_count }}</td>
                             <td class="px-3 py-2 text-right font-semibold">₹{{ number_format($c->invoices_sum_grand_total ?? 0, 0) }}</td>
                             <td class="px-3 py-2 text-right font-semibold text-emerald-700">{{ $c->loyalty_points }} pts</td>

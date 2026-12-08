@@ -73,7 +73,7 @@
                 <button class="w-full bg-slate-900 text-white font-semibold py-2 rounded-lg">Transfer Item</button>
             </form>
 
-            <h3 class="text-xs font-semibold text-slate-600 uppercase mt-5 mb-2">Consumable Reorder Alerts</h3>
+            <h3 class="text-sm font-semibold text-slate-600 mt-5 mb-2">Consumable Reorder Alerts</h3>
             <div class="space-y-1.5 text-xs">
                 @foreach($consumables as $con)
                     <div class="flex justify-between {{ $con->quantity <= $con->reorder_level ? 'text-rose-600 font-semibold' : 'text-slate-600' }}">
@@ -132,7 +132,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+                <thead class="text-xs text-slate-500 bg-slate-50">
                     <tr>
                         <th class="px-3 py-2 text-left">Item / Barcode</th>
                         <th class="px-3 py-2 text-left">Product</th>

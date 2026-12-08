@@ -59,7 +59,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5">
             <h2 class="text-base font-semibold text-slate-800 mb-3">Purchase Bills & Supplier Payments</h2>
             <table class="w-full text-xs">
-                <thead class="bg-slate-50 text-slate-500 uppercase">
+                <thead class="bg-slate-50 text-slate-500">
                     <tr><th class="px-2 py-2 text-left">Bill #</th><th class="px-2 py-2 text-left">Supplier</th><th class="px-2 py-2 text-right">Weight</th><th class="px-2 py-2 text-right">Total</th><th class="px-2 py-2 text-right">Due</th><th class="px-2 py-2 text-right">Actions</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -99,7 +99,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5">
             <h3 class="text-sm font-semibold text-slate-800 mb-3">Supplier Ledger Summary</h3>
             <table class="w-full text-xs">
-                <thead class="bg-slate-50 text-slate-500 uppercase">
+                <thead class="bg-slate-50 text-slate-500">
                     <tr><th class="px-2 py-2 text-left">Supplier</th><th class="px-2 py-2 text-left">Category / GSTIN</th><th class="px-2 py-2 text-right">Total Billed</th><th class="px-2 py-2 text-right">Outstanding</th><th class="px-2 py-2 text-right">Action</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

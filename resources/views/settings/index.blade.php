@@ -16,11 +16,11 @@
             <!-- Business Name & Tagline -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Showroom / Business Name *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Showroom / Business Name *</label>
                     <input type="text" name="business_name" value="{{ old('business_name', $settings['business_name']) }}" required placeholder="e.g. Kalyan Jewellers / Shree Ganesh Jewels" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Brand Tagline</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Brand Tagline</label>
                     <input type="text" name="tagline" value="{{ old('tagline', $settings['tagline']) }}" placeholder="e.g. Pure Gold & Diamond Craftsmanship" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                 </div>
             </div>
@@ -59,7 +59,7 @@
 
             <!-- Defaults & Configuration -->
             <div class="border-t border-slate-100 pt-4 mt-2">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">POS, City Market & Pricing Defaults</h3>
+                <h3 class="text-sm font-semibold text-slate-700 mb-3">POS, City Market & Pricing Defaults</h3>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Live Rate City</label>

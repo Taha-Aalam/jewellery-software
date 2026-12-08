@@ -116,7 +116,7 @@
             <div class="space-y-3 text-xs">
                 @foreach($customOrders as $co)
                     <div class="border border-slate-200 rounded-lg p-3">
-                        <div class="flex justify-between font-bold"><span>{{ $co->order_no }}</span><span class="text-amber-700 uppercase">{{ $co->status }}</span></div>
+                        <div class="flex justify-between font-bold"><span>{{ $co->order_no }}</span><span class="text-amber-700">{{ $co->status }}</span></div>
                         <div class="font-medium mt-0.5">{{ $co->title }}</div>
                         <div class="text-slate-500">{{ $co->customer->name ?? '' }} · Est: ₹{{ number_format($co->estimated_amount, 0) }} (Adv: ₹{{ number_format($co->advance_paid, 0) }})</div>
                         <div class="mt-2 flex items-center gap-1">
@@ -145,7 +145,7 @@
             <div class="space-y-3 text-xs">
                 @foreach($repairJobs as $rj)
                     <div class="border border-slate-200 rounded-lg p-3">
-                        <div class="flex justify-between font-bold"><span>{{ $rj->job_no }}</span><span class="text-emerald-700 uppercase">{{ $rj->status }}</span></div>
+                        <div class="flex justify-between font-bold"><span>{{ $rj->job_no }}</span><span class="text-emerald-700">{{ $rj->status }}</span></div>
                         <div class="font-medium mt-0.5">{{ $rj->item_description }}</div>
                         <div class="text-slate-500">{{ $rj->customer->name ?? '' }} · Wt: {{ $rj->receiving_weight }}g · ₹{{ number_format($rj->repair_charges, 0) }}</div>
                         <div class="mt-2 flex items-center gap-1">

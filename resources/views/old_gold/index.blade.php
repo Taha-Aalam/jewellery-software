@@ -86,7 +86,7 @@
         <h2 class="text-base font-semibold text-slate-800 mb-4">Old Gold Receipts & Refinery Transfers</h2>
         <div class="overflow-x-auto">
             <table class="w-full text-xs">
-                <thead class="bg-slate-50 text-slate-500 uppercase">
+                <thead class="bg-slate-50 text-slate-500">
                     <tr>
                         <th class="px-3 py-2 text-left">Receipt #</th>
                         <th class="px-3 py-2 text-left">Customer & Item</th>

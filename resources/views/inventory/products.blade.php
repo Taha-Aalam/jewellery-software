@@ -58,7 +58,7 @@
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+                <thead class="text-xs text-slate-500 bg-slate-50">
                     <tr>
                         <th class="px-3 py-2 text-left">SKU</th>
                         <th class="px-3 py-2 text-left">Product</th>

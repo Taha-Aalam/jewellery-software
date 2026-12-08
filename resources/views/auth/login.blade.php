@@ -8,10 +8,10 @@
 </head>
 <body class="min-h-screen bg-slate-950 flex items-center justify-center p-4">
 <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
-    <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6 text-center border-b border-amber-500/30">
-        <div class="inline-flex w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-600 items-center justify-center text-slate-950 font-bold text-2xl mb-2">✦</div>
+    <div class="bg-slate-900 p-6 text-center border-b border-slate-800">
+        <div class="inline-flex w-12 h-12 rounded-lg bg-amber-500 items-center justify-center text-slate-950 font-bold text-2xl mb-2">J</div>
         <h1 class="text-xl font-bold text-white">{{ $businessName ?? 'JewelERP' }}</h1>
-        <p class="text-xs text-amber-300/90 mt-1">{{ $businessTagline ?? 'Jewellery Suite' }}</p>
+        <p class="text-xs text-slate-400 mt-1">{{ $businessTagline ?? 'Jewellery Suite' }}</p>
     </div>
 
     <div class="p-6">
@@ -30,11 +30,11 @@
         <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
             @csrf
             <div>
-                <label for="email" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email Address</label>
+                <label for="email" class="block text-xs font-medium text-slate-600 mb-1">Email address</label>
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email" placeholder="you@jewelerp.in" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
             </div>
             <div>
-                <label for="password" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
+                <label for="password" class="block text-xs font-medium text-slate-600 mb-1">Password</label>
                 <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
             </div>
             <div class="flex items-center justify-between text-xs text-slate-600">
@@ -43,7 +43,7 @@
                     <span>Keep me signed in</span>
                 </label>
             </div>
-            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">Sign In</button>
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">Sign in</button>
         </form>
     </div>
 </div>

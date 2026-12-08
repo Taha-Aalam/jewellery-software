@@ -38,7 +38,7 @@
             <h3 class="text-sm font-semibold text-slate-800 mb-3">Diamond & Gemstone Inventory</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-slate-500 uppercase">
+                    <thead class="bg-slate-50 text-slate-500">
                         <tr>
                             <th class="px-2 py-2 text-left">Code</th>
                             <th class="px-2 py-2 text-left">Specs (4Cs)</th>
@@ -104,7 +104,7 @@
             <h3 class="text-sm font-semibold text-slate-800 mb-3">Hallmarking & HUID History</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-slate-500 uppercase">
+                    <thead class="bg-slate-50 text-slate-500">
                         <tr>
                             <th class="px-2 py-2 text-left">Item</th>
                             <th class="px-2 py-2 text-left">Center</th>

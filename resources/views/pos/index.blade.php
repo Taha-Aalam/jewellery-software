@@ -9,11 +9,11 @@
         <div class="bg-white rounded-xl border border-slate-200 p-4">
             <div class="flex flex-wrap items-center gap-3">
                 <div class="flex-1 min-w-[240px]">
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Scan Barcode / Search Piece (Item Code, HUID, Name)</label>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Scan Barcode / Search Piece (Item Code, HUID, Name)</label>
                     <input type="text" x-model="search" @keydown.enter.prevent="addFirstMatch()" placeholder="Scan barcode e.g. 890100000001 or type 'Ring'..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                 </div>
                 <div class="w-48">
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Branch</label>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Branch</label>
                     <select x-model="branchId" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         @foreach($branches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
@@ -129,7 +129,7 @@
                     <select name="customer_id" x-model="customerId" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         <option value="">Walk-in Customer</option>
                         @foreach($customers as $c)
-                            <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->phone }}) — {{ strtoupper($c->group_tier) }}</option>
+                            <option value="{{ $c->id }}">{{ $c->name }} ({{ $c->phone }}) — {{ ucfirst($c->group_tier) }}</option>
                         @endforeach
                     </select>
                 </div>

@@ -5,23 +5,23 @@
 @section('content')
 <div class="space-y-6">
     <!-- Top Action Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-amber-500/10 via-yellow-500/5 to-transparent border border-amber-200/80 rounded-xl p-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4">
         <div>
-            <h2 class="text-sm font-bold text-slate-900">Today's Live Showroom Board Rates</h2>
+            <h2 class="text-sm font-bold text-slate-900">Today's board rates</h2>
             <p class="text-xs text-slate-500 mt-0.5">Rates used across POS billing, jewellery valuation, and old gold exchange.</p>
         </div>
         <form action="{{ route('rates.sync') }}" method="POST" class="flex flex-wrap items-center gap-2">
             @csrf
             <div class="flex items-center bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs shadow-xs">
-                <span class="text-slate-500 mr-1.5">📍 Market Hub:</span>
+                <span class="text-slate-500 mr-1.5">Market hub:</span>
                 <select name="city" class="bg-transparent font-semibold text-slate-800 focus:outline-none">
                     @foreach($cities as $slug => $cName)
                         <option value="{{ $slug }}" {{ ($selectedCity ?? 'guwahati') === $slug ? 'selected' : '' }}>{{ $cName }}</option>
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg shadow-xs flex items-center gap-1.5 transition">
-                <span>⚡</span> Sync Live Market Rates
+            <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg shadow-xs flex items-center gap-1.5 transition">
+                Sync live market rates
             </button>
         </form>
     </div>
@@ -31,7 +31,7 @@
         @foreach($currentRates as $label => $val)
             <div class="bg-white rounded-xl border border-amber-200/80 p-3.5 shadow-xs">
                 <div class="text-xs font-medium text-slate-500">{{ $label }}</div>
-                <div class="text-lg font-bold text-amber-700 mt-1">₹{{ number_format($val, 2) }}</div>
+                <div class="text-lg font-semibold text-slate-900 mt-1 tabular-nums">₹{{ number_format($val, 2) }}</div>
                 <div class="text-[11px] text-slate-400">per gram</div>
             </div>
         @endforeach
@@ -111,7 +111,7 @@
             <h2 class="text-base font-semibold text-slate-800 mb-4">Rate Update History</h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+                    <thead class="text-xs text-slate-500 bg-slate-50">
                         <tr>
                             <th class="px-3 py-2 text-left">Effective At</th>
                             <th class="px-3 py-2 text-left">Branch</th>

@@ -9,13 +9,13 @@
         <h2 class="text-base font-semibold text-slate-800 mb-3">Manager Approval Workflows (Discounts, Rates, Adjustments, Refunds)</h2>
         <div class="overflow-x-auto">
             <table class="w-full text-xs">
-                <thead class="bg-slate-50 text-slate-500 uppercase">
+                <thead class="bg-slate-50 text-slate-500">
                     <tr><th class="px-3 py-2 text-left">Type</th><th class="px-3 py-2 text-left">Requested By</th><th class="px-3 py-2 text-left">Reason</th><th class="px-3 py-2 text-center">Status</th><th class="px-3 py-2 text-right">Action</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @foreach($approvals as $ap)
                         <tr>
-                            <td class="px-3 py-2 font-bold uppercase">{{ str_replace('_', ' ', $ap->type) }}</td>
+                            <td class="px-3 py-2 font-semibold">{{ str_replace('_', ' ', $ap->type) }}</td>
                             <td class="px-3 py-2">{{ $ap->requester->name ?? '' }}</td>
                             <td class="px-3 py-2">{{ $ap->reason }}</td>
                             <td class="px-3 py-2 text-center">
@@ -64,7 +64,7 @@
                 <div class="space-y-2 text-xs">
                     @foreach($rolePermissions as $rp)
                         <div class="flex justify-between border-b border-slate-100 pb-1">
-                            <span class="font-bold uppercase text-slate-800">{{ $rp->role }}</span>
+                            <span class="font-semibold text-slate-800">{{ $rp->role }}</span>
                             <span class="text-slate-600">{{ implode(', ', $rp->permissions) }}</span>
                         </div>
                     @endforeach

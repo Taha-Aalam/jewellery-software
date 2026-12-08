@@ -50,7 +50,7 @@
     <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5">
         <h2 class="text-base font-semibold text-slate-800 mb-3">Staff Directory & Targets</h2>
         <table class="w-full text-xs">
-            <thead class="bg-slate-50 text-slate-500 uppercase">
+            <thead class="bg-slate-50 text-slate-500">
                 <tr><th class="px-3 py-2 text-left">Emp Code / Name</th><th class="px-3 py-2 text-left">Role & Branch</th><th class="px-3 py-2 text-right">Salary</th><th class="px-3 py-2 text-right">Comm %</th><th class="px-3 py-2 text-right">Target</th><th class="px-3 py-2 text-right">Action</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -82,7 +82,7 @@
             @forelse($attendances as $att)
                 <div class="border rounded-lg p-2 flex justify-between">
                     <span>{{ $att->user->name ?? '' }}</span>
-                    <span class="font-semibold text-emerald-700 uppercase">{{ $att->status }}</span>
+                    <span class="font-semibold text-emerald-700">{{ $att->status }}</span>
                 </div>
             @empty
                 <div class="text-slate-400 col-span-3">No attendance marked today yet.</div>
