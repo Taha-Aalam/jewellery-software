@@ -4,100 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'JewelERP — Complete Jewellery Shop Management')</title>
+    <title>@yield('title', 'JewelERP — Jewellery shop management')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
+@php
+    $navGroups = [
+        'Overview' => [
+            ['dashboard', 'Dashboard', 'dashboard'],
+            ['rates.index', 'Metal rates', 'rates.*'],
+        ],
+        'Billing & exchange' => [
+            ['pos.index', 'Jewellery POS', 'pos.index'],
+            ['pos.invoices', 'Invoices & returns', ['pos.invoices', 'pos.invoice']],
+            ['old_gold.index', 'Old gold exchange', 'old_gold.*'],
+        ],
+        'Catalog & vault' => [
+            ['products.index', 'Product master', 'products.*'],
+            ['inventory.index', 'Inventory & stock', 'inventory.index'],
+            ['inventory.labels', 'Barcode & tags', 'inventory.labels'],
+            ['stones.hallmark', 'Diamonds & HUID', 'stones.hallmark'],
+        ],
+        'Operations' => [
+            ['crm.index', 'CRM, loyalty & ads', 'crm.*'],
+            ['schemes.index', 'Gold savings schemes', 'schemes.*'],
+            ['workshop.index', 'Karigar, custom & repair', 'workshop.*'],
+            ['purchases.index', 'Suppliers & purchases', 'purchases.*'],
+        ],
+        'Finance & admin' => [
+            ['finance.index', 'Accounts & finance', 'finance.*'],
+            ['admin.staff', 'Staff & attendance', 'admin.staff'],
+            ['admin.branches', 'Multi-branch', 'admin.branches'],
+            ['admin.security', 'Approvals & audit', 'admin.security'],
+            ['admin.reports', 'Reports', 'admin.reports'],
+            ['settings.index', 'Showroom settings', 'settings.*'],
+        ],
+    ];
+@endphp
 <div class="min-h-screen flex">
     <!-- Sidebar -->
     <aside class="no-print w-64 bg-slate-900 text-slate-200 flex-shrink-0 flex flex-col border-r border-slate-800">
         <div class="px-5 py-4 border-b border-slate-800 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center text-slate-950 font-bold text-lg shadow">
-                ✦
+            <div class="w-9 h-9 rounded-md bg-amber-500 flex items-center justify-center text-slate-950 font-bold text-lg">
+                J
             </div>
             <div>
-                <div class="font-bold text-white tracking-tight truncate max-w-[150px]" title="{{ $businessName }}">{{ $businessName }}</div>
-                <div class="text-[11px] text-amber-400/90 uppercase tracking-wider truncate max-w-[150px]" title="{{ $businessTagline }}">{{ $businessTagline }}</div>
+                <div class="font-semibold text-white tracking-tight truncate max-w-[150px]" title="{{ $businessName }}">{{ $businessName }}</div>
+                <div class="text-[11px] text-slate-400 truncate max-w-[150px]" title="{{ $businessTagline }}">{{ $businessTagline }}</div>
             </div>
         </div>
 
-        <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5 text-sm">
-            <div>
-                <div class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Overview</div>
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('dashboard') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>📊</span> Dashboard & Analytics
-                </a>
-                <a href="{{ route('rates.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('rates.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🪙</span> Metal Rates
-                </a>
-            </div>
-
-            <div>
-                <div class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Billing & Exchange</div>
-                <a href="{{ route('pos.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('pos.index') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🧾</span> Jewellery POS
-                </a>
-                <a href="{{ route('pos.invoices') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('pos.invoices', 'pos.invoice') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>↩️</span> Invoices & Returns
-                </a>
-                <a href="{{ route('old_gold.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('old_gold.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>⚖️</span> Old Gold Exchange
-                </a>
-            </div>
-
-            <div>
-                <div class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Catalog & Vault</div>
-                <a href="{{ route('products.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('products.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>💍</span> Product Master
-                </a>
-                <a href="{{ route('inventory.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('inventory.index') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>📦</span> Inventory & Stock
-                </a>
-                <a href="{{ route('inventory.labels') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('inventory.labels') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🏷️</span> Barcode & Tags
-                </a>
-                <a href="{{ route('stones.hallmark') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('stones.hallmark') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>💎</span> Diamonds & HUID
-                </a>
-            </div>
-
-            <div>
-                <div class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Operations</div>
-                <a href="{{ route('crm.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('crm.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>👥</span> CRM, Loyalty & Ads
-                </a>
-                <a href="{{ route('schemes.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('schemes.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🏦</span> Gold Savings Schemes
-                </a>
-                <a href="{{ route('workshop.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('workshop.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🛠️</span> Karigar, Custom & Repair
-                </a>
-                <a href="{{ route('purchases.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('purchases.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🚚</span> Suppliers & Purchases
-                </a>
-            </div>
-
-            <div>
-                <div class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Finance & Admin</div>
-                <a href="{{ route('finance.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('finance.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>📒</span> Accounts & Finance
-                </a>
-                <a href="{{ route('admin.staff') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.staff') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🪪</span> Staff & Attendance
-                </a>
-                <a href="{{ route('admin.branches') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.branches') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🏢</span> Multi-Branch
-                </a>
-                <a href="{{ route('admin.security') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.security') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>🔐</span> Approvals & Audit
-                </a>
-                <a href="{{ route('admin.reports') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.reports') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>📈</span> BI Reports
-                </a>
-                <a href="{{ route('settings.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('settings.*') ? 'bg-amber-500/15 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
-                    <span>⚙️</span> Showroom Settings
-                </a>
-            </div>
+        <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5 text-sm" aria-label="Sections">
+            @foreach($navGroups as $group => $links)
+                <div>
+                    <div class="px-3 mb-1 text-[11px] font-medium text-slate-400">{{ $group }}</div>
+                    @foreach($links as [$routeName, $label, $activePatterns])
+                        <a href="{{ route($routeName) }}"
+                           @if(request()->routeIs($activePatterns)) aria-current="page" @endif
+                           class="flex items-center px-3 py-2 rounded-md {{ request()->routeIs($activePatterns) ? 'bg-slate-800 text-amber-300 font-medium' : 'hover:bg-slate-800/70' }}">
+                            {{ $label }}
+                        </a>
+                    @endforeach
+                </div>
+            @endforeach
         </nav>
 
         <div class="p-4 border-t border-slate-800 text-xs text-slate-400">
@@ -113,17 +82,17 @@
             <h1 class="text-lg font-semibold text-slate-800">@yield('header', 'Dashboard')</h1>
 
             <div class="flex items-center gap-4 text-xs">
-                <div class="hidden md:flex items-center gap-3 bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-full text-amber-900 font-medium">
-                    <span>24K: ₹{{ number_format(\App\Models\MetalRate::latestRate('Gold', '24K'), 0) }}/g</span>
-                    <span class="text-amber-300">|</span>
-                    <span>22K: ₹{{ number_format(\App\Models\MetalRate::latestRate('Gold', '22K'), 0) }}/g</span>
-                    <span class="text-amber-300">|</span>
-                    <span>Silver: ₹{{ number_format(\App\Models\MetalRate::latestRate('Silver', '999'), 0) }}/g</span>
+                <div class="hidden md:flex items-center gap-3 text-slate-500 tabular-nums">
+                    <span><span class="text-slate-400">24K</span> ₹{{ number_format(\App\Models\MetalRate::latestRate('Gold', '24K'), 0) }}<span class="text-slate-400">/g</span></span>
+                    <span class="text-slate-300">·</span>
+                    <span><span class="text-slate-400">22K</span> ₹{{ number_format(\App\Models\MetalRate::latestRate('Gold', '22K'), 0) }}<span class="text-slate-400">/g</span></span>
+                    <span class="text-slate-300">·</span>
+                    <span><span class="text-slate-400">Silver</span> ₹{{ number_format(\App\Models\MetalRate::latestRate('Silver', '999'), 0) }}<span class="text-slate-400">/g</span></span>
                 </div>
-                <a href="{{ route('pos.index') }}" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-lg font-medium transition">+ New Bill</a>
+                <a href="{{ route('pos.index') }}" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-md font-medium transition">New bill</a>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="text-slate-500 hover:text-slate-800 font-medium px-2 py-1">Logout</button>
+                    <button type="submit" class="text-slate-500 hover:text-slate-800 font-medium px-2 py-1">Log out</button>
                 </form>
             </div>
         </header>
@@ -131,12 +100,12 @@
         <!-- Alerts -->
         <div class="px-6 pt-4 no-print">
             @if(session('success'))
-                <div class="mb-3 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-lg text-sm flex justify-between">
-                    <span>{{ session('success') }}</span>
+                <div class="mb-3 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-md text-sm">
+                    {{ session('success') }}
                 </div>
             @endif
             @if($errors->any())
-                <div class="mb-3 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-2.5 rounded-lg text-sm">
+                <div class="mb-3 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-2.5 rounded-md text-sm">
                     <ul class="list-disc list-inside">
                         @foreach($errors->all() as $err)
                             <li>{{ $err }}</li>
@@ -155,4 +124,3 @@
 @stack('scripts')
 </body>
 </html>
-
