@@ -25,7 +25,7 @@
                                 @if($ap->status === 'pending')
                                     <form action="{{ route('admin.approvals.decide', $ap) }}" method="POST" class="inline">
                                         @csrf<input type="hidden" name="status" value="approved">
-                                        <button class="bg-emerald-600 text-white px-2.5 py-1 rounded">Approve</button>
+                                        <button class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded">Approve</button>
                                     </form>
                                     <form action="{{ route('admin.approvals.decide', $ap) }}" method="POST" class="inline">
                                         @csrf<input type="hidden" name="status" value="rejected">
@@ -44,14 +44,14 @@
         <!-- Activity Logs -->
         <div class="bg-white rounded-xl border border-slate-200 p-5">
             <h3 class="text-sm font-semibold text-slate-800 mb-3">User Activity & Audit Trail</h3>
-            <div class="space-y-2 text-xs max-h-80 overflow-y-auto">
+            <div class="space-y-2 text-xs max-h-80 overflow-y-auto" tabindex="0">
                 @foreach($activityLogs as $log)
                     <div class="border-b border-slate-100 pb-1.5">
                         <div class="flex justify-between">
                             <span class="font-semibold text-slate-800">[{{ $log->module }}] {{ $log->action }}</span>
-                            <span class="text-slate-400">{{ $log->created_at->diffForHumans() }}</span>
+                            <span class="text-slate-500">{{ $log->created_at->diffForHumans() }}</span>
                         </div>
-                        <div class="text-slate-600">{{ $log->description }} — <span class="text-slate-400">{{ $log->user->name ?? 'System' }}</span></div>
+                        <div class="text-slate-600">{{ $log->description }} — <span class="text-slate-500">{{ $log->user->name ?? 'System' }}</span></div>
                     </div>
                 @endforeach
             </div>
@@ -73,7 +73,7 @@
 
             <div class="bg-white rounded-xl border border-slate-200 p-5">
                 <h3 class="text-sm font-semibold text-slate-800 mb-3">Login History</h3>
-                <div class="space-y-1.5 text-xs max-h-48 overflow-y-auto">
+                <div class="space-y-1.5 text-xs max-h-48 overflow-y-auto" tabindex="0">
                     @foreach($loginHistories as $lh)
                         <div class="flex justify-between border-b border-slate-100 pb-1">
                             <span>{{ $lh->email }} ({{ $lh->ip_address }})</span>
@@ -86,4 +86,3 @@
     </div>
 </div>
 @endsection
-
