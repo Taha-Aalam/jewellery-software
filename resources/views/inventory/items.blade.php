@@ -10,18 +10,18 @@
             <h2 class="text-base font-semibold text-slate-800 mb-3">Register Unique Jewellery Piece</h2>
             <form action="{{ route('inventory.store') }}" method="POST" class="space-y-2.5 text-xs">
                 @csrf
-                <select name="product_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Product" name="product_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     @foreach($products as $p)
                         <option value="{{ $p->id }}">{{ $p->name }} ({{ $p->purity }} {{ $p->metal_type }})</option>
                     @endforeach
                 </select>
                 <div class="grid grid-cols-2 gap-2">
-                    <select name="branch_id" required class="border border-slate-300 rounded-lg px-2.5 py-2">
+                    <select aria-label="Branch" name="branch_id" required class="border border-slate-300 rounded-lg px-2.5 py-2">
                         @foreach($branches as $b)
                             <option value="{{ $b->id }}">{{ $b->name }}</option>
                         @endforeach
                     </select>
-                    <select name="counter_id" class="border border-slate-300 rounded-lg px-2.5 py-2">
+                    <select aria-label="Counter" name="counter_id" class="border border-slate-300 rounded-lg px-2.5 py-2">
                         <option value="">Counter (optional)</option>
                         @foreach($counters as $c)
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -34,7 +34,7 @@
                     <input type="number" step="0.001" name="diamond_weight" value="0" placeholder="Dia (ct)" class="border border-slate-300 rounded-lg px-2.5 py-2">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <select name="purity" class="border border-slate-300 rounded-lg px-2.5 py-2">
+                    <select aria-label="Purity" name="purity" class="border border-slate-300 rounded-lg px-2.5 py-2">
                         <option>22K</option><option>24K</option><option>20K</option><option>18K</option><option>14K</option><option>999</option><option>950</option>
                     </select>
                     <input type="text" name="huid" placeholder="HUID (6-char)" class="border border-slate-300 rounded-lg px-2.5 py-2">
@@ -53,17 +53,17 @@
             <h2 class="text-base font-semibold text-slate-800 mb-3">Inter-Branch / Counter Transfer</h2>
             <form action="{{ route('inventory.transfer') }}" method="POST" class="space-y-2.5 text-xs">
                 @csrf
-                <select name="inventory_item_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Inventory Item" name="inventory_item_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     @foreach($items->where('status', 'available') as $it)
                         <option value="{{ $it->id }}">{{ $it->item_code }} — {{ $it->product->name ?? '' }} ({{ $it->branch->code ?? '' }})</option>
                     @endforeach
                 </select>
-                <select name="to_branch_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Destination Branch" name="to_branch_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     @foreach($branches as $b)
                         <option value="{{ $b->id }}">To Branch: {{ $b->name }}</option>
                     @endforeach
                 </select>
-                <select name="to_counter_id" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Destination Counter" name="to_counter_id" class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     <option value="">To Counter (optional)</option>
                     @foreach($counters as $c)
                         <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -89,12 +89,12 @@
             <h2 class="text-base font-semibold text-slate-800 mb-3">Stock Adjustment & Audit</h2>
             <form action="{{ route('inventory.adjust') }}" method="POST" class="space-y-2.5 text-xs">
                 @csrf
-                <select name="inventory_item_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Inventory Item" name="inventory_item_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     @foreach($items as $it)
                         <option value="{{ $it->id }}">{{ $it->item_code }} — {{ $it->net_weight }}g ({{ $it->status }})</option>
                     @endforeach
                 </select>
-                <select name="type" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Adjustment Type" name="type" class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     <option value="verification">Physical Stock Verification</option>
                     <option value="weight_correction">Weight Correction</option>
                     <option value="damaged">Mark Damaged</option>
@@ -114,13 +114,13 @@
             <h2 class="text-base font-semibold text-slate-800">Individual Jewellery Pieces (Item-Level Vault)</h2>
             <form method="GET" class="flex flex-wrap gap-2 text-xs">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Item code, Barcode, HUID..." class="border border-slate-300 rounded-lg px-3 py-1.5">
-                <select name="branch_id" class="border border-slate-300 rounded-lg px-2.5 py-1.5">
+                <select aria-label="Branch" name="branch_id" class="border border-slate-300 rounded-lg px-2.5 py-1.5">
                     <option value="">All Branches</option>
                     @foreach($branches as $b)
                         <option value="{{ $b->id }}" {{ request('branch_id') == $b->id ? 'selected' : '' }}>{{ $b->name }}</option>
                     @endforeach
                 </select>
-                <select name="status" class="border border-slate-300 rounded-lg px-2.5 py-1.5">
+                <select aria-label="Status" name="status" class="border border-slate-300 rounded-lg px-2.5 py-1.5">
                     <option value="">All Status</option>
                     @foreach(['available', 'reserved', 'sold', 'damaged', 'lost'] as $st)
                         <option value="{{ $st }}" {{ request('status') === $st ? 'selected' : '' }}>{{ ucfirst($st) }}</option>
@@ -148,11 +148,11 @@
                         <tr>
                             <td class="px-3 py-2">
                                 <div class="font-bold text-xs text-slate-900">{{ $it->item_code }}</div>
-                                <div class="font-mono text-[11px] text-slate-400">{{ $it->barcode }}</div>
+                                <div class="font-mono text-[11px] text-slate-500">{{ $it->barcode }}</div>
                             </td>
                             <td class="px-3 py-2">
                                 <div class="font-medium">{{ $it->product->name ?? '' }}</div>
-                                <div class="text-xs text-slate-400">{{ $it->product->metal_type ?? '' }} · {{ $it->purity }}</div>
+                                <div class="text-xs text-slate-500">{{ $it->product->metal_type ?? '' }} · {{ $it->purity }}</div>
                             </td>
                             <td class="px-3 py-2 text-xs">{{ $it->branch->code ?? '' }} · {{ $it->counter->name ?? '-' }}</td>
                             <td class="px-3 py-2 text-right text-xs">
