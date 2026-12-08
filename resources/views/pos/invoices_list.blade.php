@@ -64,14 +64,14 @@
                 @csrf
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">Original Invoice</label>
-                    <select name="invoice_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                    <select aria-label="Original Invoice" name="invoice_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
                         @foreach($invoices as $inv)
                             <option value="{{ $inv->id }}">{{ $inv->invoice_no }} — ₹{{ number_format($inv->grand_total, 0) }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <select name="return_type" class="border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
+                    <select aria-label="Return Type" name="return_type" class="border border-slate-300 rounded-lg px-2.5 py-2 text-xs">
                         <option value="refund">Refund</option>
                         <option value="exchange">Exchange</option>
                         <option value="return">Return</option>
@@ -110,7 +110,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="text-slate-400">No returns recorded.</div>
+                    <div class="text-slate-500">No returns recorded.</div>
                 @endforelse
             </div>
         </div>
