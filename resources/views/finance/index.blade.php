@@ -21,7 +21,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-4">
             <div class="text-xs text-slate-500">Output GST (CGST+SGST+IGST)</div>
             <div class="text-xl font-bold text-slate-900 mt-1">₹{{ number_format($totalCgst + $totalSgst + $totalIgst, 0) }}</div>
-            <div class="text-[11px] text-slate-400">Input GST: ₹{{ number_format($inputGst, 0) }}</div>
+            <div class="text-[11px] text-slate-500">Input GST: ₹{{ number_format($inputGst, 0) }}</div>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4">
             <div class="text-xs text-slate-500">Receivables / Payables</div>
@@ -38,13 +38,13 @@
                 <form action="{{ route('finance.vouchers.store') }}" method="POST" class="space-y-2.5 text-xs">
                     @csrf
                     <div class="grid grid-cols-2 gap-2">
-                        <select name="branch_id" class="border border-slate-300 rounded-lg px-2 py-2">@foreach($branches as $b)<option value="{{ $b->id }}">{{ $b->name }}</option>@endforeach</select>
-                        <select name="type" class="border border-slate-300 rounded-lg px-2 py-2"><option value="receipt">Receipt</option><option value="payment">Payment</option><option value="journal">Journal</option><option value="contra">Contra</option></select>
+                        <select aria-label="Branch" name="branch_id" class="border border-slate-300 rounded-lg px-2 py-2">@foreach($branches as $b)<option value="{{ $b->id }}">{{ $b->name }}</option>@endforeach</select>
+                        <select aria-label="Voucher Type" name="type" class="border border-slate-300 rounded-lg px-2 py-2"><option value="receipt">Receipt</option><option value="payment">Payment</option><option value="journal">Journal</option><option value="contra">Contra</option></select>
                     </div>
-                    <select name="account_id" class="w-full border border-slate-300 rounded-lg px-3 py-2">@foreach($accounts as $a)<option value="{{ $a->id }}">{{ $a->code }} - {{ $a->name }}</option>@endforeach</select>
+                    <select aria-label="Account" name="account_id" class="w-full border border-slate-300 rounded-lg px-3 py-2">@foreach($accounts as $a)<option value="{{ $a->id }}">{{ $a->code }} - {{ $a->name }}</option>@endforeach</select>
                     <div class="grid grid-cols-2 gap-2">
                         <input type="number" step="0.01" name="amount" required placeholder="Amount ₹" class="border border-slate-300 rounded-lg px-2.5 py-2">
-                        <input type="date" name="voucher_date" value="{{ date('Y-m-d') }}" required class="border border-slate-300 rounded-lg px-2.5 py-2">
+                        <input aria-label="Voucher Date" type="date" name="voucher_date" value="{{ date('Y-m-d') }}" required class="border border-slate-300 rounded-lg px-2.5 py-2">
                     </div>
                     <input type="text" name="narration" required placeholder="Narration..." class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     <button class="w-full bg-slate-900 text-white font-semibold py-2 rounded-lg">Post Voucher</button>
@@ -55,12 +55,12 @@
                 <h2 class="text-sm font-semibold text-slate-800 mb-3">Record Showroom Expense</h2>
                 <form action="{{ route('finance.expenses.store') }}" method="POST" class="space-y-2.5 text-xs">
                     @csrf
-                    <select name="branch_id" class="w-full border border-slate-300 rounded-lg px-3 py-2">@foreach($branches as $b)<option value="{{ $b->id }}">{{ $b->name }}</option>@endforeach</select>
+                    <select aria-label="Branch" name="branch_id" class="w-full border border-slate-300 rounded-lg px-3 py-2">@foreach($branches as $b)<option value="{{ $b->id }}">{{ $b->name }}</option>@endforeach</select>
                     <input type="text" name="category" required placeholder="Expense Category (Rent, Security, Tea)" class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     <div class="grid grid-cols-3 gap-2">
                         <input type="number" step="0.01" name="amount" required placeholder="Amount ₹" class="border border-slate-300 rounded-lg px-2 py-2">
-                        <input type="date" name="expense_date" value="{{ date('Y-m-d') }}" required class="border border-slate-300 rounded-lg px-2 py-2">
-                        <select name="paid_via" class="border border-slate-300 rounded-lg px-2 py-2"><option value="cash">Cash</option><option value="bank">Bank</option><option value="upi">UPI</option></select>
+                        <input aria-label="Expense Date" type="date" name="expense_date" value="{{ date('Y-m-d') }}" required class="border border-slate-300 rounded-lg px-2 py-2">
+                        <select aria-label="Paid Via" name="paid_via" class="border border-slate-300 rounded-lg px-2 py-2"><option value="cash">Cash</option><option value="bank">Bank</option><option value="upi">UPI</option></select>
                     </div>
                     <input type="text" name="description" required placeholder="Description..." class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     <button class="w-full bg-amber-600 text-white font-semibold py-2 rounded-lg">Save Expense</button>
@@ -73,13 +73,13 @@
             <div class="bg-white rounded-xl border border-slate-200 p-5">
                 <h2 class="text-base font-semibold text-slate-800 mb-3">Cashbook, Bankbook & Trial Balance Accounts</h2>
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-slate-500 uppercase"><tr><th class="px-3 py-2 text-left">Code</th><th class="px-3 py-2 text-left">Account Name</th><th class="px-3 py-2 text-left">Type</th><th class="px-3 py-2 text-right">Balance</th></tr></thead>
+                    <thead class="bg-slate-50 text-slate-500"><tr><th class="px-3 py-2 text-left">Code</th><th class="px-3 py-2 text-left">Account Name</th><th class="px-3 py-2 text-left">Type</th><th class="px-3 py-2 text-right">Balance</th></tr></thead>
                     <tbody class="divide-y divide-slate-100">
                         @foreach($accounts as $acc)
                             <tr>
                                 <td class="px-3 py-2 font-mono">{{ $acc->code }}</td>
                                 <td class="px-3 py-2 font-semibold">{{ $acc->name }}</td>
-                                <td class="px-3 py-2 uppercase text-slate-500">{{ $acc->type }}</td>
+                                <td class="px-3 py-2 text-slate-500">{{ $acc->type }}</td>
                                 <td class="px-3 py-2 text-right font-bold">₹{{ number_format($acc->balance, 2) }}</td>
                             </tr>
                         @endforeach
@@ -90,12 +90,12 @@
             <div class="bg-white rounded-xl border border-slate-200 p-5">
                 <h2 class="text-base font-semibold text-slate-800 mb-3">Recent Financial Vouchers</h2>
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-slate-500 uppercase"><tr><th class="px-2 py-2 text-left">Voucher #</th><th class="px-2 py-2 text-left">Type</th><th class="px-2 py-2 text-left">Narration</th><th class="px-2 py-2 text-right">Amount</th><th class="px-2 py-2 text-right">Action</th></tr></thead>
+                    <thead class="bg-slate-50 text-slate-500"><tr><th class="px-2 py-2 text-left">Voucher #</th><th class="px-2 py-2 text-left">Type</th><th class="px-2 py-2 text-left">Narration</th><th class="px-2 py-2 text-right">Amount</th><th class="px-2 py-2 text-right">Action</th></tr></thead>
                     <tbody class="divide-y divide-slate-100">
                         @foreach($vouchers as $v)
                             <tr>
                                 <td class="px-2 py-2 font-bold">{{ $v->voucher_no }}</td>
-                                <td class="px-2 py-2 uppercase">{{ $v->type }}</td>
+                                <td class="px-2 py-2">{{ $v->type }}</td>
                                 <td class="px-2 py-2">{{ $v->narration }}</td>
                                 <td class="px-2 py-2 text-right font-semibold">₹{{ number_format($v->amount, 2) }}</td>
                                 <td class="px-2 py-2 text-right whitespace-nowrap">
@@ -112,7 +112,7 @@
 
                 <h3 class="text-sm font-semibold text-slate-800 mt-6 mb-2">Recent Recorded Expenses</h3>
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-slate-500 uppercase"><tr><th class="px-2 py-2 text-left">Date</th><th class="px-2 py-2 text-left">Category</th><th class="px-2 py-2 text-left">Description</th><th class="px-2 py-2 text-right">Amount</th><th class="px-2 py-2 text-right">Action</th></tr></thead>
+                    <thead class="bg-slate-50 text-slate-500"><tr><th class="px-2 py-2 text-left">Date</th><th class="px-2 py-2 text-left">Category</th><th class="px-2 py-2 text-left">Description</th><th class="px-2 py-2 text-right">Amount</th><th class="px-2 py-2 text-right">Action</th></tr></thead>
                     <tbody class="divide-y divide-slate-100">
                         @foreach($expenses as $e)
                             <tr>

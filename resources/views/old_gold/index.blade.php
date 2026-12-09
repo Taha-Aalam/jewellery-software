@@ -9,12 +9,12 @@
         <form action="{{ route('old_gold.store') }}" method="POST" class="space-y-2.5 text-xs">
             @csrf
             <div class="grid grid-cols-2 gap-2">
-                <select name="branch_id" class="border border-slate-300 rounded-lg px-2.5 py-2">
+                <select aria-label="Branch" name="branch_id" class="border border-slate-300 rounded-lg px-2.5 py-2">
                     @foreach($branches as $b)
                         <option value="{{ $b->id }}">{{ $b->name }}</option>
                     @endforeach
                 </select>
-                <select name="customer_id" class="border border-slate-300 rounded-lg px-2.5 py-2">
+                <select aria-label="Customer" name="customer_id" class="border border-slate-300 rounded-lg px-2.5 py-2">
                     <option value="">Walk-in Customer</option>
                     @foreach($customers as $c)
                         <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -25,39 +25,39 @@
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="text-slate-500">Gross Wt (g)</label>
-                    <input type="number" step="0.001" name="gross_weight" x-model.number="gross" required class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5">
+                    <input aria-label="Gross Weight" type="number" step="0.001" name="gross_weight" x-model.number="gross" required class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5">
                 </div>
                 <div>
                     <label class="text-slate-500">Stone Wt (g)</label>
-                    <input type="number" step="0.001" name="stone_weight" x-model.number="stone" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5">
+                    <input aria-label="Stone Weight" type="number" step="0.001" name="stone_weight" x-model.number="stone" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5">
                 </div>
             </div>
             <div class="grid grid-cols-3 gap-2">
                 <div>
                     <label class="text-slate-500">Tested Purity</label>
-                    <input type="text" name="tested_purity" value="22K" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                    <input aria-label="Tested Purity" type="text" name="tested_purity" value="22K" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
                 </div>
                 <div>
                     <label class="text-slate-500">Purity %</label>
-                    <input type="number" step="0.01" name="purity_pct" x-model.number="purityPct" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                    <input aria-label="Purity %" type="number" step="0.01" name="purity_pct" x-model.number="purityPct" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
                 </div>
                 <div>
                     <label class="text-slate-500">24K Rate</label>
-                    <input type="number" step="0.01" name="applied_rate" x-model.number="rate" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                    <input aria-label="24K Rate" type="number" step="0.01" name="applied_rate" x-model.number="rate" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
                 </div>
             </div>
             <div class="grid grid-cols-3 gap-2">
                 <div>
                     <label class="text-slate-500">Deduction %</label>
-                    <input type="number" step="0.1" name="deduction_pct" x-model.number="ded" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                    <input aria-label="Deduction %" type="number" step="0.1" name="deduction_pct" x-model.number="ded" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
                 </div>
                 <div>
                     <label class="text-slate-500">Melting Loss %</label>
-                    <input type="number" step="0.1" name="melting_loss_pct" x-model.number="melt" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                    <input aria-label="Melting Loss %" type="number" step="0.1" name="melting_loss_pct" x-model.number="melt" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
                 </div>
                 <div>
                     <label class="text-slate-500">Settlement</label>
-                    <select name="settlement_type" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
+                    <select aria-label="Settlement" name="settlement_type" class="w-full border border-slate-300 rounded-lg px-2 py-1.5">
                         <option value="exchange">Exchange</option>
                         <option value="cash">Cash</option>
                         <option value="bank">Bank</option>
@@ -86,7 +86,7 @@
         <h2 class="text-base font-semibold text-slate-800 mb-4">Old Gold Receipts & Refinery Transfers</h2>
         <div class="overflow-x-auto">
             <table class="w-full text-xs">
-                <thead class="bg-slate-50 text-slate-500 uppercase">
+                <thead class="bg-slate-50 text-slate-500">
                     <tr>
                         <th class="px-3 py-2 text-left">Receipt #</th>
                         <th class="px-3 py-2 text-left">Customer & Item</th>
@@ -111,7 +111,7 @@
                                 @if($p->status !== 'refinery_transferred')
                                     <form action="{{ route('old_gold.refinery', $p) }}" method="POST" class="inline-flex gap-1">
                                         @csrf
-                                        <input type="text" name="refinery_name" value="MMTC-PAMP" class="border rounded px-1.5 py-0.5 w-24 text-[11px]">
+                                        <input aria-label="Refinery" type="text" name="refinery_name" value="MMTC-PAMP" class="border rounded px-1.5 py-0.5 w-24 text-[11px]">
                                         <button class="bg-slate-800 text-white px-2 py-0.5 rounded text-[11px]">Send</button>
                                     </form>
                                 @else

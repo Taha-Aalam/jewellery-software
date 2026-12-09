@@ -11,7 +11,7 @@
             <form action="{{ route('stones.store') }}" method="POST" class="space-y-2.5 text-xs">
                 @csrf
                 <div class="grid grid-cols-3 gap-2">
-                    <select name="stone_type" class="border border-slate-300 rounded-lg px-2.5 py-2">
+                    <select aria-label="Stone Type" name="stone_type" class="border border-slate-300 rounded-lg px-2.5 py-2">
                         <option>Diamond</option><option>Ruby</option><option>Emerald</option><option>Sapphire</option><option>Other</option>
                     </select>
                     <input type="text" name="shape" placeholder="Shape (Round/Oval)" class="border border-slate-300 rounded-lg px-2.5 py-2">
@@ -38,7 +38,7 @@
             <h3 class="text-sm font-semibold text-slate-800 mb-3">Diamond & Gemstone Inventory</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-slate-500 uppercase">
+                    <thead class="bg-slate-50 text-slate-500">
                         <tr>
                             <th class="px-2 py-2 text-left">Code</th>
                             <th class="px-2 py-2 text-left">Specs (4Cs)</th>
@@ -77,21 +77,21 @@
             <h2 class="text-base font-semibold text-slate-800 mb-3">BIS Hallmarking & HUID Dispatch / Registration</h2>
             <form action="{{ route('hallmark.store') }}" method="POST" class="space-y-2.5 text-xs">
                 @csrf
-                <select name="inventory_item_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Inventory Item" name="inventory_item_id" required class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     @foreach($items as $it)
                         <option value="{{ $it->id }}">{{ $it->item_code }} — {{ $it->product->name ?? '' }}</option>
                     @endforeach
                 </select>
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="text" name="center_name" required value="BIS Mumbai Assaying Center" class="border border-slate-300 rounded-lg px-2.5 py-2">
-                    <input type="date" name="dispatch_date" required value="{{ date('Y-m-d') }}" class="border border-slate-300 rounded-lg px-2.5 py-2">
+                    <input aria-label="Hallmarking Centre" type="text" name="center_name" required value="BIS Mumbai Assaying Center" class="border border-slate-300 rounded-lg px-2.5 py-2">
+                    <input aria-label="Dispatch Date" type="date" name="dispatch_date" required value="{{ date('Y-m-d') }}" class="border border-slate-300 rounded-lg px-2.5 py-2">
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <input type="text" name="huid" placeholder="HUID (6-digit)" class="border border-slate-300 rounded-lg px-2.5 py-2">
                     <input type="text" name="purity_verified" value="22K" placeholder="Purity" class="border border-slate-300 rounded-lg px-2.5 py-2">
                     <input type="number" step="1" name="charges" value="45" placeholder="Charges ₹" class="border border-slate-300 rounded-lg px-2.5 py-2">
                 </div>
-                <select name="status" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+                <select aria-label="Status" name="status" class="w-full border border-slate-300 rounded-lg px-3 py-2">
                     <option value="verified">Verified & HUID Linked</option>
                     <option value="received">Received from Center</option>
                     <option value="dispatched">Dispatched to Center</option>
@@ -104,7 +104,7 @@
             <h3 class="text-sm font-semibold text-slate-800 mb-3">Hallmarking & HUID History</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs">
-                    <thead class="bg-slate-50 text-slate-500 uppercase">
+                    <thead class="bg-slate-50 text-slate-500">
                         <tr>
                             <th class="px-2 py-2 text-left">Item</th>
                             <th class="px-2 py-2 text-left">Center</th>

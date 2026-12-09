@@ -16,11 +16,11 @@
             <!-- Business Name & Tagline -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Showroom / Business Name *</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Showroom / Business Name *</label>
                     <input type="text" name="business_name" value="{{ old('business_name', $settings['business_name']) }}" required placeholder="e.g. Kalyan Jewellers / Shree Ganesh Jewels" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Brand Tagline</label>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Brand Tagline</label>
                     <input type="text" name="tagline" value="{{ old('tagline', $settings['tagline']) }}" placeholder="e.g. Pure Gold & Diamond Craftsmanship" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                 </div>
             </div>
@@ -54,16 +54,16 @@
 
             <div>
                 <label class="block font-medium text-slate-600 mb-1">Showroom Address (Printed on Invoices)</label>
-                <textarea name="address" rows="2" placeholder="Street, Market, City, State..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">{{ old('address', $settings['address']) }}</textarea>
+                <textarea aria-label="Showroom Address" name="address" rows="2" placeholder="Street, Market, City, State..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">{{ old('address', $settings['address']) }}</textarea>
             </div>
 
             <!-- Defaults & Configuration -->
             <div class="border-t border-slate-100 pt-4 mt-2">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">POS, City Market & Pricing Defaults</h3>
+                <h3 class="text-sm font-semibold text-slate-700 mb-3">POS, City Market & Pricing Defaults</h3>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Live Rate City</label>
-                        <select name="default_rate_city" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
+                        <select aria-label="Live Rate City" name="default_rate_city" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold">
                             @foreach(\App\Services\LiveMetalRateService::CITIES as $cSlug => $cName)
                                 <option value="{{ $cSlug }}" {{ ($settings['default_rate_city'] ?? 'guwahati') === $cSlug ? 'selected' : '' }}>{{ $cName }}</option>
                             @endforeach
@@ -71,7 +71,7 @@
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default Making Type</label>
-                        <select name="default_making_type" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <select aria-label="Default Making Type" name="default_making_type" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                             <option value="per_gram" {{ $settings['default_making_type'] === 'per_gram' ? 'selected' : '' }}>₹ / Gram</option>
                             <option value="percentage" {{ $settings['default_making_type'] === 'percentage' ? 'selected' : '' }}>% of Gold</option>
                             <option value="fixed" {{ $settings['default_making_type'] === 'fixed' ? 'selected' : '' }}>Fixed ₹</option>
@@ -79,15 +79,15 @@
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default Making Rate</label>
-                        <input type="number" step="0.01" name="default_making_rate" value="{{ old('default_making_rate', $settings['default_making_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input aria-label="Default Making Rate" type="number" step="0.01" name="default_making_rate" value="{{ old('default_making_rate', $settings['default_making_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default Wastage %</label>
-                        <input type="number" step="0.1" name="default_wastage_pct" value="{{ old('default_wastage_pct', $settings['default_wastage_pct']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input aria-label="Default Wastage %" type="number" step="0.1" name="default_wastage_pct" value="{{ old('default_wastage_pct', $settings['default_wastage_pct']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                     </div>
                     <div>
                         <label class="block font-medium text-slate-600 mb-1">Default GST %</label>
-                        <input type="number" step="0.1" name="default_gst_rate" value="{{ old('default_gst_rate', $settings['default_gst_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input aria-label="Default GST %" type="number" step="0.1" name="default_gst_rate" value="{{ old('default_gst_rate', $settings['default_gst_rate']) }}" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
                     </div>
                 </div>
             </div>

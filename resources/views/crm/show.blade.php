@@ -6,11 +6,11 @@
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
         <div>
-            <div class="text-xs text-slate-400">{{ $customer->customer_code }}</div>
+            <div class="text-xs text-slate-500">{{ $customer->customer_code }}</div>
             <h2 class="text-lg font-bold text-slate-900">{{ $customer->name }}</h2>
             <div class="text-xs text-slate-600 mt-1">{{ $customer->phone }} · {{ $customer->email }}</div>
             <div class="text-xs text-slate-500 mt-1">{{ $customer->address }}</div>
-            <div class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase">{{ $customer->group_tier }} Member</div>
+            <div class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">{{ ucfirst($customer->group_tier) }} member</div>
         </div>
 
         <div class="border-t border-slate-100 pt-3 text-xs space-y-1">
@@ -25,7 +25,7 @@
             @csrf
             <div class="font-semibold text-slate-700">Adjust / Redeem Loyalty Points</div>
             <div class="grid grid-cols-2 gap-2">
-                <select name="type" class="border border-slate-300 rounded-lg px-2 py-1.5">
+                <select aria-label="Adjustment Type" name="type" class="border border-slate-300 rounded-lg px-2 py-1.5">
                     <option value="earn">Add Points</option>
                     <option value="redeem">Redeem Points</option>
                 </select>
@@ -40,7 +40,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5">
             <h3 class="text-sm font-semibold text-slate-800 mb-3">Purchase History</h3>
             <table class="w-full text-xs">
-                <thead class="bg-slate-50 text-slate-500 uppercase">
+                <thead class="bg-slate-50 text-slate-500">
                     <tr><th class="px-2 py-2 text-left">Invoice</th><th class="px-2 py-2 text-left">Date</th><th class="px-2 py-2 text-right">Amount</th><th class="px-2 py-2 text-center">Status</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
